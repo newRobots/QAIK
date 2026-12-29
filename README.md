@@ -3,8 +3,6 @@
 Header-only C++17 reference implementation of **QAIK** and **QAIK-AA** (2D Anderson-accelerated QAIK) from:
 
 > **A quasi-analytical inverse kinematics method for 6-DOF robots with non-spherical wrist**  
-> Sirui Li, Wuduan Zhao, Mingchuan Zhou, Yuhan Chen, and Changsheng Dai  
-> *ASME Journal of Mechanisms and Robotics* (submitted / under review)
 
 ## Highlights
 
