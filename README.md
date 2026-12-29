@@ -4,11 +4,10 @@ Header-only C++17 reference implementation of **QAIK** and **QAIK-AA** (2D Ander
 
 > **A quasi-analytical inverse kinematics method for 6-DOF robots with non-spherical wrists**  
 > Sirui Li, Wuduan Zhao, Mingchuan Zhou, Yuhan Chen, and Changsheng Dai  
-> *ASME Journal of Mechanisms and Robotics* (submitted / under review)
 
 ## Highlights
 
-- **Header-only & lightweight**: depends only on C++17 and [Eigen 3](https://eigen.tuxfamily.org/).
+
 - **Jacobian-free alternating updates (`QAIK`)**: alternates closed-form positioning (`IK_P`) and orientation (`IK_R`) updates using trig-free algebraic unit-circle state reuse, division-free wrist-singularity handling, and inline forward-kinematics position-residual stopping.
 - **2D Anderson acceleration (`QAIK-AA`)**: accelerates the reduced 2D wrist map on $(\theta_4, \theta_5)$ using a $2 \times 2$ linear system at full depth to accelerate convergence and improve robustness in strongly coupled configurations where the unaccelerated iteration may fail to converge.
 - **Local spectral-radius analyzer (`spectral_analysis.hpp`)**: computes the exact geometric Jacobian blocks and iteration matrix spectral radius $\rho(\mathbf{M}(\mathbf{\Theta}^*))$ directly from the Modified DH model.
@@ -96,19 +95,6 @@ int main() {
 }
 ```
 
-## Citation
-
-If you find this code useful in your research, please cite our paper:
-
-```bibtex
-@article{Li2026QAIK,
-  title   = {A quasi-analytical inverse kinematics method for 6-DOF robots with non-spherical wrists},
-  author  = {Li, Sirui and Zhao, Wuduan and Zhou, Mingchuan and Chen, Yuhan and Dai, Changsheng},
-  journal = {ASME Journal of Mechanisms and Robotics},
-  year    = {2026},
-  note    = {Manuscript under review}
-}
-```
 
 ## License
 
