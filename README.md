@@ -8,7 +8,7 @@ Header-only C++17 reference implementation of **QAIK** and **QAIK-AA** (2D Ander
 
 ## Highlights
 
-- **Header-only & lightweight**: depends only on C++17 and [Eigen 3](https://eigen.tuxfamily.org/).
+
 - **Jacobian-free alternating updates (`QAIK`)**: alternates closed-form positioning (`IK_P`) and orientation (`IK_R`) updates using trig-free algebraic unit-circle state reuse, division-free wrist-singularity handling, and inline forward-kinematics position-residual stopping.
 - **2D Anderson acceleration (`QAIK-AA`)**: accelerates the reduced 2D wrist map on $(\theta_4, \theta_5)$ using a closed-form $2 \times 2$ scalar solve per iteration, achieving superlinear local convergence and stabilizing configurations with $\rho(\mathbf{M}) \ge 1$.
 - **Local spectral-radius analyzer (`spectral_analysis.hpp`)**: computes the exact geometric Jacobian blocks and iteration matrix spectral radius $\rho(\mathbf{M}(\mathbf{\Theta}^*))$ directly from the Modified DH model.
