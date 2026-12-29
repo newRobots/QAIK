@@ -96,19 +96,7 @@ int main() {
 }
 ```
 
-## Citation
 
-If you find this code useful in your research, please cite our paper:
-
-```bibtex
-@article{Li2026QAIK,
-  title   = {A quasi-analytical inverse kinematics method for 6-DOF robots with non-spherical wrist},
-  author  = {Li, Sirui and Zhao, Wuduan and Zhou, Mingchuan and Chen, Yuhan and Dai, Changsheng},
-  journal = {ASME Journal of Mechanisms and Robotics},
-  year    = {2026},
-  note    = {Manuscript under review}
-}
-```
 
 ## License
 
