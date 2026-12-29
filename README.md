@@ -2,13 +2,15 @@
 
 Header-only C++17 reference implementation of **QAIK** and **QAIK-AA** (2D Anderson-accelerated QAIK) from:
 
-> **A quasi-analytical inverse kinematics method for 6-DOF robots with non-spherical wrist**  
+> **A quasi-analytical inverse kinematics method for 6-DOF robots with non-spherical wrists**  
+> Sirui Li, Wuduan Zhao, Mingchuan Zhou, Yuhan Chen, and Changsheng Dai  
+> *ASME Journal of Mechanisms and Robotics* (submitted / under review)
 
 ## Highlights
 
-
+- **Header-only & lightweight**: depends only on C++17 and [Eigen 3](https://eigen.tuxfamily.org/).
 - **Jacobian-free alternating updates (`QAIK`)**: alternates closed-form positioning (`IK_P`) and orientation (`IK_R`) updates using trig-free algebraic unit-circle state reuse, division-free wrist-singularity handling, and inline forward-kinematics position-residual stopping.
-- **2D Anderson acceleration (`QAIK-AA`)**: accelerates the reduced 2D wrist map on $(\theta_4, \theta_5)$ using a closed-form $2 \times 2$ scalar solve per iteration, achieving superlinear local convergence and stabilizing configurations with $\rho(\mathbf{M}) \ge 1$.
+- **2D Anderson acceleration (`QAIK-AA`)**: accelerates the reduced 2D wrist map on $(\theta_4, \theta_5)$ using a $2 \times 2$ linear system at full depth to accelerate convergence and improve robustness in strongly coupled configurations where the unaccelerated iteration may fail to converge.
 - **Local spectral-radius analyzer (`spectral_analysis.hpp`)**: computes the exact geometric Jacobian blocks and iteration matrix spectral radius $\rho(\mathbf{M}(\mathbf{\Theta}^*))$ directly from the Modified DH model.
 
 ## Repository Structure
@@ -28,7 +30,7 @@ Header-only C++17 reference implementation of **QAIK** and **QAIK-AA** (2D Ander
 
 ## Kinematic Model (Modified DH Parameters)
 
-The nominal benchmark parameters correspond to Sony's 6-DOF microsurgical robot ($a_2 = 0.241\text{ m}$, $d_4 = 0.257\text{ m}$, $a_5 = 0.005\text{ m}$), and arbitrary $(a_2, d_4, a_5)$ values can be passed via `qaik::RobotParams`:
+The nominal benchmark parameters correspond to Sony's 6-DOF microsurgery robot ($a_2 = 0.241\text{ m}$, $d_4 = 0.257\text{ m}$, $a_5 = 0.005\text{ m}$), and arbitrary $(a_2, d_4, a_5)$ values can be passed via `qaik::RobotParams`:
 
 | Joint $i$ | $\alpha_{i-1}$ | $a_{i-1}$ | $d_i$ | $\theta_i$ |
 | :---: | :---: | :---: | :---: | :---: |
@@ -94,7 +96,19 @@ int main() {
 }
 ```
 
+## Citation
 
+If you find this code useful in your research, please cite our paper:
+
+```bibtex
+@article{Li2026QAIK,
+  title   = {A quasi-analytical inverse kinematics method for 6-DOF robots with non-spherical wrists},
+  author  = {Li, Sirui and Zhao, Wuduan and Zhou, Mingchuan and Chen, Yuhan and Dai, Changsheng},
+  journal = {ASME Journal of Mechanisms and Robotics},
+  year    = {2026},
+  note    = {Manuscript under review}
+}
+```
 
 ## License
 
