@@ -4,10 +4,11 @@ Header-only C++17 reference implementation of **QAIK** and **QAIK-AA** (2D Ander
 
 > **A quasi-analytical inverse kinematics method for 6-DOF robots with non-spherical wrists**  
 > Sirui Li, Wuduan Zhao, Mingchuan Zhou, Yuhan Chen, and Changsheng Dai  
+> *ASME Journal of Mechanisms and Robotics* (submitted / under review)
 
 ## Highlights
 
-
+- **Header-only & lightweight**: depends only on C++17 and [Eigen 3](https://eigen.tuxfamily.org/).
 - **Jacobian-free alternating updates (`QAIK`)**: alternates closed-form positioning (`IK_P`) and orientation (`IK_R`) updates using trig-free algebraic unit-circle state reuse, division-free wrist-singularity handling, and inline forward-kinematics position-residual stopping.
 - **2D Anderson acceleration (`QAIK-AA`)**: accelerates the reduced 2D wrist map on $(\theta_4, \theta_5)$ using a $2 \times 2$ linear system at full depth to accelerate convergence and improve robustness in strongly coupled configurations where the unaccelerated iteration may fail to converge.
 - **Local spectral-radius analyzer (`spectral_analysis.hpp`)**: computes the exact geometric Jacobian blocks and iteration matrix spectral radius $\rho(\mathbf{M}(\mathbf{\Theta}^*))$ directly from the Modified DH model.
@@ -22,9 +23,14 @@ Header-only C++17 reference implementation of **QAIK** and **QAIK-AA** (2D Ander
 ├── include/qaik/
 │   ├── qaik.hpp               # Core QAIK, QAIK-AA, forward kinematics, and pose verification
 │   └── spectral_analysis.hpp  # Local spectral radius rho(M(q*)) computation
-└── examples/
-    ├── demo.cpp               # Minimal single-target usage example
-    └── benchmark.cpp          # Synthetic perturbation & wrist-offset benchmark
+├── examples/
+│   ├── demo.cpp               # Minimal single-target usage example
+│   └── benchmark.cpp          # Synthetic perturbation & wrist-offset benchmark
+├── data/
+│   ├── README.md              # Dataset documentation, protocol, and column definitions
+│   └── *.csv                  # Aggregated simulation datasets supporting Figs. 3–6 and Table 2
+└── scripts/
+    └── plot_figures.py        # Standalone matplotlib script to reproduce Figs. 3–6 from data/*.csv
 ```
 
 ## Kinematic Model (Modified DH Parameters)
@@ -95,6 +101,29 @@ int main() {
 }
 ```
 
+## Simulation Datasets & Figure Reproduction
+
+The aggregated numerical simulation datasets supporting **Figures 3–6** and **Table 2** of the manuscript are provided in [`data/`](data/README.md). See [`data/README.md`](data/README.md) for the file-to-figure mapping, solver settings, and column definitions.
+
+To regenerate Figures 3–6 (600 DPI PNGs) from `data/*.csv` using Python 3 and `matplotlib`:
+
+```bash
+python scripts/plot_figures.py
+```
+
+## Citation
+
+If you find this code useful in your research, please cite our paper:
+
+```bibtex
+@article{Li2026QAIK,
+  title   = {A quasi-analytical inverse kinematics method for 6-DOF robots with non-spherical wrists},
+  author  = {Li, Sirui and Zhao, Wuduan and Zhou, Mingchuan and Chen, Yuhan and Dai, Changsheng},
+  journal = {ASME Journal of Mechanisms and Robotics},
+  year    = {2026},
+  note    = {Manuscript under review}
+}
+```
 
 ## License
 
